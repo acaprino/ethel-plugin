@@ -48,10 +48,14 @@ Update:
 Outside Claude Code the server and the skill are added separately. Your Ethel server must be reachable from the
 internet over HTTPS: the calls come from Anthropic's servers, not from your computer.
 
-1. **The connector.** In Claude's settings, Connectors, «Add custom connector»: the address is your server's
-   followed by `/mcp` (for example `https://ethel.example.org/mcp`); in the request headers add `Authorization`
-   with the value `Bearer ` followed by your key. If the form offers only OAuth fields, your account does not
-   have request headers yet and Ethel cannot be connected there.
+1. **The connector.** In Claude's settings, Connectors, «Add custom connector», with the address of your server
+   followed by `/mcp`.
+   - **The Ethel service:** `https://api.ethel-task.com/mcp`, nothing else. Claude opens an Ethel page where you
+     sign in with your email and password (with Google? choose a password first with «Forgot password?»); the key
+     this makes is listed in the app, Settings, «Connect an assistant», and revoked there.
+   - **A server of your own:** it has no sign-in page. In the request headers add `Authorization` with the value
+     `Bearer ` followed by a key made in the app. If the form offers only OAuth fields, your account does not have
+     request headers yet and your server cannot be connected there.
 2. **The skill.** `scripts/package.sh` writes two archives in `dist/`. Upload one of them from Claude's Plugins or
    Skills page («Add»): `ethel-skill.zip` with «Upload skill», or `ethel-plugin.zip` with «Upload plugin» (the same
    skill as a plugin, without the server and the commands, which are Claude Code's).
@@ -63,9 +67,9 @@ A connector and a skill added on the web or in the desktop app also work in the 
 ## ChatGPT
 
 ChatGPT takes the same `ethel-skill.zip` (Plugins, Skills, upload). It connects to an MCP server only with OAuth or
-with no sign-in, so it cannot send an Ethel key: it works with a server that offers OAuth for `/mcp`, which the
-Ethel service does (once that part is deployed) and the stock self-hosted server does not. There you add an MCP
-server with the address followed by `/mcp`, choose OAuth and sign in with your Ethel email and password. The key
+with no sign-in, so it cannot send an Ethel key: it works with the Ethel service, which offers OAuth for `/mcp`
+(once that part is deployed), and not with a self-hosted server. Add a custom MCP server from the Plugins page with
+`https://api.ethel-task.com/mcp`, choose OAuth and sign in with your Ethel email and password. The key
 this creates is listed in the app (Settings, «Connect an assistant») and revoked there.
 
 **Status:** not yet tried with ChatGPT.

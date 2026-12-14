@@ -17,12 +17,14 @@ only through its tools.
 | Where you run | What the person does |
 |---|---|
 | Claude Code | Types `/ethel:ethel-connect` |
-| Claude on the web, the desktop app or a phone | Adds a custom connector in Claude's settings (Connectors, «Add custom connector»): the address is their Ethel server's followed by `/mcp`, and the request header `Authorization` holds `Bearer ` followed by their key. On a phone the connector is added from the web or the desktop app and then works there too |
-| ChatGPT | Adds an MCP server in ChatGPT's settings with the address of their Ethel server followed by `/mcp` and OAuth as the sign-in, then signs in with their Ethel email and password on the page that opens. This works only on a server that offers OAuth (the Ethel service does; a self-hosted server asks for a key, which ChatGPT cannot send): if ChatGPT refuses the address, say so |
+| Claude on the web, the desktop app or a phone | Adds a custom connector in Claude's settings (Connectors, «Add custom connector») with the address of their Ethel server followed by `/mcp`; for the Ethel service, `https://api.ethel-task.com/mcp`. On the Ethel service they leave the advanced settings empty: Claude opens an Ethel page where they sign in with their email and password. On a server of their own (self-hosted), which has no such page, they add the request header `Authorization` with `Bearer ` followed by a key. A connector added on the web or the desktop app works on the phone too |
+| ChatGPT | Adds a custom MCP server (from ChatGPT's Plugins page) with the same address and OAuth as the sign-in, then signs in on the Ethel page that opens. This needs the Ethel service: a self-hosted server asks for a key, which ChatGPT cannot send. If ChatGPT refuses the address, say so |
 
-For Claude, the key is made in the Ethel app (Settings, «Connect an assistant», «New key») and the server must have MCP on.
-The person types the key into the connector's form, never into the chat: if they paste one into the chat, tell
-them to revoke it in the app and make a new one.
+Whoever signs in to Ethel with Google has no password for that page: they choose one first with «Forgot password?»
+in the app. A key is made in the Ethel app (Settings, «Connect an assistant», «New key»), and a sign-in on the page
+makes one too, named after the assistant: both are revoked there. The person types a key or a password only into
+the connector's form or the Ethel page, never into the chat: if they paste one into the chat, tell them to revoke
+the key, or change the password, in the app.
 
 ## 1. Read before you write
 
