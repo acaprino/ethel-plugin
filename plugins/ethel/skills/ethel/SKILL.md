@@ -7,8 +7,24 @@ description: Read and change the person's tasks in Ethel, their self-hosted task
 
 Ethel's MCP server offers 24 tools. Each runs one query or one action of the same core the app uses, for the person
 the key belongs to. The schema each tool publishes wins over this page: where they differ, follow the schema and
-tell the person. If no Ethel tool is listed, the server is not connected: say so and point to
-`/ethel:ethel-connect`. Do not try to reach the server another way.
+tell the person.
+
+## 0. When no Ethel tool is listed
+
+The server is not connected. Say so in one line and give the steps for the assistant you run in. Reach the server
+only through its tools.
+
+| Where you run | What the person does |
+|---|---|
+| Claude Code | Types `/ethel:ethel-connect` |
+| Claude on the web, the desktop app or a phone | Adds a custom connector in Claude's settings (Connectors, «Add custom connector») with the address of their Ethel server followed by `/mcp`; for the Ethel service, `https://api.ethel-task.com/mcp`. On the Ethel service they leave the advanced settings empty: Claude opens an Ethel page where they sign in with their email and password. On a server of their own (self-hosted), which has no such page, they add the request header `Authorization` with `Bearer ` followed by a key. A connector added on the web or the desktop app works on the phone too |
+| ChatGPT | Adds a custom MCP server (from ChatGPT's Plugins page) with the same address and OAuth as the sign-in, then signs in on the Ethel page that opens. This needs the Ethel service: a self-hosted server asks for a key, which ChatGPT cannot send. If ChatGPT refuses the address, say so |
+
+Whoever signs in to Ethel with Google has no password for that page: they choose one first with «Forgot password?»
+in the app. A key is made in the Ethel app (Settings, «Connect an assistant», «New key»), and a sign-in on the page
+makes one too, named after the assistant: both are revoked there. The person types a key or a password only into
+the connector's form or the Ethel page, never into the chat: if they paste one into the chat, tell them to revoke
+the key, or change the password, in the app.
 
 ## 1. Read before you write
 

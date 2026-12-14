@@ -1,7 +1,17 @@
-# Ethel for Claude Code
+# Ethel for Claude and ChatGPT
 
-A Claude Code plugin that connects Claude Code to the MCP server of your Ethel service, so you can read and change
-your tasks from it.
+The `ethel` skill and the connection to the MCP server of your Ethel service, so an assistant can read and change your
+tasks: as a plugin in Claude Code, and as an uploaded skill with a connector in Claude on the web, the desktop and the
+phone, and in ChatGPT.
+
+| Where | What you do | Section |
+|---|---|---|
+| Claude Code | Install the plugin from this repository | [Install](#install) |
+| Claude on the web, the desktop or the phone | Add a connector, upload `ethel-skill.zip` | [Claude on the web…](#claude-on-the-web-the-desktop-app-and-a-phone) |
+| ChatGPT | Add an MCP server with OAuth, upload `ethel-skill.zip` | [ChatGPT](#chatgpt) |
+
+Neither Claude's apps nor ChatGPT install a skill from a link to this repository or to a web site: the archive is
+uploaded. Build it with `scripts/package.sh`, which writes `dist/ethel-skill.zip` and `dist/ethel-plugin.zip`.
 
 **Status:** written against the design of the MCP server; to be verified against a running server. The design is
 `docs/specs/2026-11-23-mcp-server-design.md`. Until that check is done, the tool fields the skill lists, the shape
@@ -42,6 +52,38 @@ Update:
 ```text
 /plugin marketplace update ethel
 ```
+
+## Claude on the web, the desktop app and a phone
+
+Outside Claude Code the server and the skill are added separately. Your Ethel server must be reachable from the
+internet over HTTPS: the calls come from Anthropic's servers, not from your computer.
+
+1. **The connector.** In Claude's settings, Connectors, «Add custom connector», with the address of your server
+   followed by `/mcp`.
+   - **The Ethel service:** `https://api.ethel-task.com/mcp`, nothing else. Claude opens an Ethel page where you
+     sign in with your email and password (with Google? choose a password first with «Forgot password?»); the key
+     this makes is listed in the app, Settings, «Connect an assistant», and revoked there.
+   - **A server of your own:** it has no sign-in page. In the request headers add `Authorization` with the value
+     `Bearer ` followed by a key made in the app. If the form offers only OAuth fields, your account does not have
+     request headers yet and your server cannot be connected there.
+2. **The skill.** Upload one of the two archives from Claude's Plugins page («Add»): `ethel-skill.zip` with «Upload
+   skill», or `ethel-plugin.zip` with «Upload plugin» (the same skill as a plugin, without the server and the
+   commands, which are Claude Code's). «Add marketplace» with this repository is not the way here: its plugin is the
+   Claude Code one, which asks for an address and a key at install.
+
+A connector and a skill added on the web or in the desktop app also work in the phone app of the same account.
+
+**Status:** written from Claude's documentation of December 2026; not yet tried against a running server.
+
+## ChatGPT
+
+ChatGPT takes the same `ethel-skill.zip` (Plugins, Skills, upload). It connects to an MCP server only with OAuth or
+with no sign-in, so it cannot send an Ethel key: it works with the Ethel service, which offers OAuth for `/mcp`
+(once that part is deployed), and not with a self-hosted server. Add a custom MCP server from the Plugins page with
+`https://api.ethel-task.com/mcp`, choose OAuth and sign in with your Ethel email and password. The key
+this creates is listed in the app (Settings, «Connect an assistant») and revoked there.
+
+**Status:** not yet tried with ChatGPT.
 
 ## What is in the plugin
 
