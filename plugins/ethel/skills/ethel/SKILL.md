@@ -7,8 +7,22 @@ description: Read and change the person's tasks in Ethel, their self-hosted task
 
 Ethel's MCP server offers 24 tools. Each runs one query or one action of the same core the app uses, for the person
 the key belongs to. The schema each tool publishes wins over this page: where they differ, follow the schema and
-tell the person. If no Ethel tool is listed, the server is not connected: say so and point to
-`/ethel:ethel-connect`. Do not try to reach the server another way.
+tell the person.
+
+## 0. When no Ethel tool is listed
+
+The server is not connected. Say so in one line and give the steps for the assistant you run in. Reach the server
+only through its tools.
+
+| Where you run | What the person does |
+|---|---|
+| Claude Code | Types `/ethel:ethel-connect` |
+| Claude on the web, the desktop app or a phone | Adds a custom connector in Claude's settings (Connectors, «Add custom connector»): the address is their Ethel server's followed by `/mcp`, and the request header `Authorization` holds `Bearer ` followed by their key. On a phone the connector is added from the web or the desktop app and then works there too |
+| ChatGPT | Nothing yet: ChatGPT connects to an MCP server only with OAuth or with no sign-in, and Ethel asks for a key. Say Ethel cannot be connected to ChatGPT for now |
+
+The key is made in the Ethel app (Settings, «Connect an assistant», «New key») and the server must have MCP on.
+The person types the key into the connector's form, never into the chat: if they paste one into the chat, tell
+them to revoke it in the app and make a new one.
 
 ## 1. Read before you write
 
