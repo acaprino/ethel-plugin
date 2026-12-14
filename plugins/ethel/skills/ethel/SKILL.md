@@ -18,9 +18,9 @@ only through its tools.
 |---|---|
 | Claude Code | Types `/ethel:ethel-connect` |
 | Claude on the web, the desktop app or a phone | Adds a custom connector in Claude's settings (Connectors, «Add custom connector»): the address is their Ethel server's followed by `/mcp`, and the request header `Authorization` holds `Bearer ` followed by their key. On a phone the connector is added from the web or the desktop app and then works there too |
-| ChatGPT | Nothing yet: ChatGPT connects to an MCP server only with OAuth or with no sign-in, and Ethel asks for a key. Say Ethel cannot be connected to ChatGPT for now |
+| ChatGPT | Adds an MCP server in ChatGPT's settings with the address of their Ethel server followed by `/mcp` and OAuth as the sign-in, then signs in with their Ethel email and password on the page that opens. This works only on a server that offers OAuth (the Ethel service does; a self-hosted server asks for a key, which ChatGPT cannot send): if ChatGPT refuses the address, say so |
 
-The key is made in the Ethel app (Settings, «Connect an assistant», «New key») and the server must have MCP on.
+For Claude, the key is made in the Ethel app (Settings, «Connect an assistant», «New key») and the server must have MCP on.
 The person types the key into the connector's form, never into the chat: if they paste one into the chat, tell
 them to revoke it in the app and make a new one.
 

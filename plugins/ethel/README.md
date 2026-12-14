@@ -62,10 +62,13 @@ A connector and a skill added on the web or in the desktop app also work in the 
 
 ## ChatGPT
 
-ChatGPT takes the same `ethel-skill.zip` (Plugins, Skills, upload), but it cannot reach an Ethel server today: it
-connects to an MCP server only with OAuth or with no sign-in, and Ethel's `/mcp` asks for a key in the
-`Authorization` header. Custom GPTs, whose actions could send a key, were retired on 11 December 2026. The skill
-says so when asked. Ethel's server needs an OAuth sign-in before ChatGPT can use it.
+ChatGPT takes the same `ethel-skill.zip` (Plugins, Skills, upload). It connects to an MCP server only with OAuth or
+with no sign-in, so it cannot send an Ethel key: it works with a server that offers OAuth for `/mcp`, which the
+Ethel service does (once that part is deployed) and the stock self-hosted server does not. There you add an MCP
+server with the address followed by `/mcp`, choose OAuth and sign in with your Ethel email and password. The key
+this creates is listed in the app (Settings, «Connect an assistant») and revoked there.
+
+**Status:** not yet tried with ChatGPT.
 
 ## What is in the plugin
 
